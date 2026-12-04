@@ -121,12 +121,11 @@
       <div class="logo" data-a="egg">SPREAD${(() => { const st = homeCfg().star; if (!st || st === 'none') return ''; return st ? `<i class="star" style="color:${st}">✦</i>` : '<i>✦</i>'; })()}</div><div class="tag"><span>THE TREASURY GAME</span><span>PRICE THE UNKNOWN</span></div>
       <div class="fan" data-a="${A.settings.lockHero ? 'heropop' : 'herocards'}">${heroCards().map(id => `<img src="assets/cards/${id}.webp" data-id="${id}">`).join('')}${A.settings.lockHero ? '<span class="lockmk">🔒</span>' : ''}</div>
       <div class="who"><span class="wl">TRADER</span><input data-bind="name" maxlength="14" value="${esc(A.form.name != null ? A.form.name : name)}" placeholder="Enter your name"></div></div>
-      <div class="sec">PLAY</div>
       <button class="tile tre" data-a="setup" data-k="treasury"><span class="tk">FULL GAME · 4 DESKS</span><b>TREASURY GAME</b><span class="td">Quote bids and asks, trade the hidden total, manage P&amp;L. Guided help on every decision.</span><i>›</i></button>
       <div class="trio">
         <button class="tile" data-a="setup" data-k="lite"><span class="tk">CASUAL</span><b>LITE</b><span class="td">Higher or lower. One boost.</span></button>
         <button class="tile" data-a="setup" data-k="plus"><span class="tk">CASUAL</span><b>PLUS</b><span class="td">One secret power each.</span></button>
-        <button class="tile" data-a="setup" data-k="free"><span class="tk">PRACTICE</span><b>FREE</b><span class="td">All powers open. Learn the methods.</span><span class="fm-badge">🧮 LEARN</span></button>
+        <button class="tile" data-a="setup" data-k="free"><span class="tk">PRACTICE</span><b>FREE</b><span class="td">All powers open. Learn the methods.</span></button>
       </div>
       <button class="tile dark" data-a="go" data-s="online"><span class="ic">${ICON.globe}</span><span class="tx"><b>PLAY ONLINE</b><span class="td">Host a room or join with a code.</span></span><i>›</i></button>
       <div class="sec">EXPLORE</div>
@@ -186,7 +185,7 @@
         <button class="btn" data-a="hreset" style="margin:12px 0 0">RESET TO DEFAULT</button></div>
       <div class="card"><div class="eyebrow">TILE &amp; BUTTON COLOURS</div><div class="tilec">${TILE_SETS.map(t => `<button class="${(A.settings.tiles || 'classic') === t[0] ? 'on' : ''}" data-a="tileset" data-v="${t[0]}"><span class="tsw">${t[2].map(c => `<i style="background:${c}"></i>`).join('')}</span>${t[1]}</button>`).join('')}</div>
         <p class="small muted" style="margin:8px 0 0">Changes the Play and Explore tiles on the home screen, and the tab highlights.</p></div>
-      <div class="eyebrow" style="margin-top:6px">TILES PREVIEW</div><div class="home dprev">${home().split('<div class="sec">PLAY</div>')[1].split('<p class="foot">')[0]}</div></div>`;
+      <div class="eyebrow" style="margin-top:6px">TILES PREVIEW</div><div class="home dprev">${(() => { const H = home(), k = H.indexOf('<button class="tile tre"'); return k < 0 ? '' : H.slice(k).split('<p class="foot">')[0]; })()}</div></div>`;
   }
   function heroCards() { const h = A.settings.hero; return h && h.length ? h : HERO_DEFAULT; }
   function heroPicker() {
