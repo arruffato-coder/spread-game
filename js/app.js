@@ -1179,7 +1179,7 @@
   function about() {
     return `<div class="card about"><div class="egg-note">✦ SEVEN TAPS, LIKE THE SEVEN CARDS THAT SETTLE EVERY ROUND. YOU FOUND THE DEALER'S BACK ROOM. ✦</div><div class="eyebrow">ABOUT SPREAD</div>
       <img src="assets/icon.png" style="width:72px;border-radius:16px;border:2px solid var(--ink);float:right;margin:0 0 8px 10px">
-      <h2 style="font-size:26px">SPREAD ✦ THE TREASURY GAME</h2><p class="small muted">Version XXIV · Price the unknown.</p>
+      <h2 style="font-size:26px">SPREAD ✦ THE TREASURY GAME</h2><p class="small muted">Version XXIV · Price the unknown.</p>${window.SPREAD_GATE && !/github\.io$/i.test(location.hostname) ? `<div class="card" style="background:var(--lime);clear:both"><div class="eyebrow" style="color:var(--ink)">FACILITATOR · WEBSITE ENTRY CODE</div><h2 style="font-size:34px">${window.SPREAD_GATE.today()}</h2><p class="small" style="margin:4px 0 0">Today (${window.SPREAD_GATE.day()}, India time) for arruffato-coder.github.io/spread-game. Tomorrow: <b>${window.SPREAD_GATE.tomorrow()}</b>. Changes at midnight IST.</p></div>` : ''}
       <h3 class="disp" style="font-size:18px;margin-top:12px">MADE BY</h3>
       <p><b>Antariksh Raj Chauhan</b><br>Chief Manager (Faculty)<br>Union Learning Academy – Corporate &amp; Treasury</p>
       <p class="small">A career banker across branches, forex desks, corporate relationships, cash management and supply chain finance, who now designs games so that classrooms argue about numbers instead of sleeping through them.</p>
